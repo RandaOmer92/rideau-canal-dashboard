@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rideau Canal Skateway · Live Ice Monitoring</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">National Capital Commission · Real-time monitoring</p>
+        <h1>Rideau Canal Skateway</h1>
+      </div>
+      <div class="refresh">
+        <span class="dot" id="refresh-dot"></span>
+        <span id="last-refresh">Loading…</span>
+        <span class="muted">· refreshes every 30 s</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="overall" id="overall" aria-live="polite">
+        <div>
+          <p class="eyebrow">Overall system status</p>
+          <h2 id="overall-status">Loading…</h2>
+          <p class="muted" id="overall-detail">Waiting for the first 5-minute window.</p>
+        </div>
+        <ul class="legend">
+          <li><span class="badge safe">Safe</span> ice ≥ 30 cm and surface ≤ −2 °C</li>
+          <li><span class="badge caution">Caution</span> ice ≥ 25 cm and surface ≤ 0 °C</li>
+          <li><span class="badge unsafe">Unsafe</span> all other conditions</li>
+        </ul>
+      </section>
+
+      <section class="cards" id="cards" aria-label="Locations"></section>
+
+      <section class="charts">
+        <article class="panel">
+          <h3>Average ice thickness · last hour</h3>
+          <div class="chart-box"><canvas id="ice-chart"></canvas></div>
+        </article>
+        <article class="panel">
+          <h3>Average surface temperature · last hour</h3>
+          <div class="chart-box"><canvas id="temp-chart"></canvas></div>
+        </article>
+      </section>
+
+      <p class="error" id="error" hidden></p>
+    </main>
+
+    <footer>
+      IoT sensors → Azure IoT Hub → Stream Analytics (5-minute tumbling windows) → Cosmos DB → this dashboard
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
